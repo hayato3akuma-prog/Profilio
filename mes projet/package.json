@@ -1,0 +1,12 @@
+{
+  "name": "profilio",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "build": "node build-assets.cjs",
+    "pages": "node prepare-pages.cjs",
+    "test": "node --test tests/profile.test.cjs"
+  },
+  "engines": { "node": ">=20" }
+}

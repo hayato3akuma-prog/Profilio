@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101021">
+  <title>Profilio — Profil personnel</title>
+  <link rel="stylesheet" href="profile.css">
+  <link rel="stylesheet" href="styles.css">
+  <script src="assets.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="scene" id="scene" aria-hidden="true"></div>
+  <div class="scene-shade" aria-hidden="true"></div>
+  <div class="stars" id="stars" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="brand" href="index.html" aria-label="Profilio, accueil"><span class="brand-mark">✦</span>Profilio</a>
+    <div class="top-actions"><button class="customize-button" id="share-button" type="button"><span data-icon="share"></span>Partager</button><button class="customize-button" id="open-editor" type="button"><span data-icon="sliders"></span>Personnaliser</button><a class="customize-button create-profile" href="index.html">Créer mon profil</a></div>
+  </header>
+
+  <main class="stage">
+    <article class="profile-card" id="profile-card" aria-label="Profil personnel">
+      <div class="avatar-wrap"><img class="profile-avatar" id="profile-avatar" src="avatar.svg" alt="Photo de profil"></div>
+      <div class="name-line"><h1 id="profile-name">Nova</h1><span class="profile-badge" id="profile-badge"><span data-icon="sparkle"></span><span id="badge-text">Créatif</span></span></div>
+      <p class="handle" id="profile-handle">@nova</p>
+      <p class="bio" id="profile-bio"></p>
+      <div class="social-links" id="profile-links"></div>
+      <div class="profile-meta" id="profile-meta"><span data-icon="pin"></span><span id="profile-location"></span></div>
+    </article>
+  </main>
+
+  <footer class="bottom-bar"><span class="local-label"><span class="local-dot"></span> Profil personnel</span><button class="effects-button" id="effects-button" type="button" aria-pressed="true"><span data-icon="sparkle"></span><span id="effects-label">Effets activés</span></button></footer>
+
+  <dialog id="editor" class="editor" aria-labelledby="editor-title">
+    <div class="editor-head"><div><p class="editor-kicker">STUDIO PROFILIO</p><h2 id="editor-title">Personnaliser</h2></div><button class="square-button" id="close-editor" type="button" aria-label="Fermer l’éditeur"><span data-icon="x"></span></button></div>
+    <div class="editor-tabs" role="tablist" aria-label="Sections de personnalisation">
+      <button role="tab" id="tab-profile" data-tab="profile" aria-selected="true" aria-controls="panel-profile">Profil</button>
+      <button role="tab" id="tab-visual" data-tab="visual" aria-selected="false" aria-controls="panel-visual" tabindex="-1">Décor</button>
+      <button role="tab" id="tab-social" data-tab="social" aria-selected="false" aria-controls="panel-social" tabindex="-1">Liens</button>
+    </div>
+    <div class="editor-scroll">
+      <section id="panel-profile" role="tabpanel" aria-labelledby="tab-profile">
+        <h3>Ton identité</h3><p class="editor-description">Les informations affichées au centre de ta page.</p>
+        <div class="avatar-editor"><img id="editor-avatar" src="avatar.svg" alt="Photo actuelle"><div><button class="secondary-button" id="upload-avatar" type="button"><span data-icon="upload"></span>Changer la photo</button><p class="hint">JPG, PNG, WebP ou GIF animé</p></div></div>
+        <input id="avatar-input" type="file" accept="image/jpeg,image/png,image/webp,image/gif" hidden>
+        <div class="gif-url"><label class="field">Lien direct d’un GIF<input id="avatar-gif-url" type="url" placeholder="https://…/image.gif"></label><button class="secondary-button" id="apply-avatar-gif" type="button">Appliquer</button></div>
+        <label class="field">Nom affiché<input id="display-name" maxlength="32" placeholder="Ton nom"></label>
+        <label class="field">Identifiant<input id="username" maxlength="25" placeholder="ton_pseudo"></label>
+        <label class="field">Bio<textarea id="bio" maxlength="180" rows="3" placeholder="Présente-toi en quelques mots"></textarea></label>
+        <label class="field">Localisation<input id="location" maxlength="45" placeholder="Facultatif"></label>
+        <label class="field">Badge<input id="badge" maxlength="20" placeholder="Laisse vide pour le masquer"></label>
+      </section>
+      <section id="panel-visual" role="tabpanel" aria-labelledby="tab-visual" hidden>
+        <h3>Ambiance</h3><p class="editor-description">Choisis un décor et une couleur pour ta page.</p>
+        <div class="field">Fond d’écran<div id="themes" class="themes"></div></div>
+        <button class="secondary-button" id="upload-background" type="button"><span data-icon="upload"></span>Importer un fond</button>
+        <input id="background-input" type="file" accept="image/jpeg,image/png,image/webp,image/gif" hidden>
+        <p class="hint">JPG, PNG, WebP ou GIF animé · 12 Mo maximum</p>
+        <div class="gif-url"><label class="field">Lien direct d’un GIF<input id="background-gif-url" type="url" placeholder="https://…/fond.gif"></label><button class="secondary-button" id="apply-background-gif" type="button">Appliquer</button></div>
+        <label class="field color-field">Couleur d’accent<span class="color-control"><input type="color" id="accent" value="#b99aff"><span id="color-value">#B99AFF</span></span></label>
+        <label class="switch-row">Particules animées<input type="checkbox" id="effects" checked></label>
+        <label class="field glass-field">Opacité du verre <span class="range-control"><input id="glass" type="range" min="15" max="85" value="38"><span id="glass-value">38 %</span></span></label>
+      </section>
+      <section id="panel-social" role="tabpanel" aria-labelledby="tab-social" hidden>
+        <h3>Réseaux et liens</h3><p class="editor-description">Ajoute les liens qui te représentent.</p>
+        <div id="links-list" class="links-list"></div>
+        <form id="link-form"><label class="field">Nom du lien<input id="link-label" maxlength="24" placeholder="Ex. YouTube" required></label><label class="field">Adresse<input id="link-url" type="url" placeholder="https://example.com" required></label><button class="secondary-button" type="submit"><span data-icon="plus"></span>Ajouter le lien</button></form>
+      </section>
+    </div>
+    <div class="editor-actions"><button class="secondary-button" id="export-button" type="button"><span data-icon="download"></span>Exporter</button><button class="save-button" id="save-button" type="button"><span data-icon="check"></span>Enregistrer</button></div>
+    <div class="editor-footnote"><span>Sauvegarde locale dans ce navigateur.</span><button id="reset-button" type="button">Réinitialiser</button></div>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <dialog id="reset-dialog" class="reset-dialog"><h2>Réinitialiser ?</h2><p>Le profil d’exemple remplacera les modifications en cours.</p><div><button class="secondary-button" id="cancel-reset" type="button">Annuler</button><button class="save-button" id="confirm-reset" type="button">Réinitialiser</button></div></dialog>
+  <dialog id="share-dialog" class="share-dialog" aria-labelledby="share-title">
+    <div class="share-head"><h2 id="share-title">Partager ton profil</h2><button class="square-button" id="close-share" type="button" aria-label="Fermer"><span data-icon="x"></span></button></div>
+    <p>Choisis le nom de ton lien. Le lien contient une copie de ton profil actuel.</p>
+    <label class="field">Nom du lien<input id="share-slug" maxlength="32" placeholder="ton-pseudo"></label>
+    <label class="field">Lien à partager<textarea id="share-url" rows="3" readonly></textarea></label>
+    <p id="share-note" class="share-note"></p>
+    <button class="save-button" id="copy-link" type="button"><span data-icon="copy"></span>Copier le lien</button>
+  </dialog>
+</body>
+</html>
