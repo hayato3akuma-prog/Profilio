@@ -91,3 +91,7 @@ input[type=color] { width: 39px; height: 32px; border: 1px solid #bca7ed35; bord
 .gif-url .secondary-button { font-size: 12px; }
 .editor-tabs, .editor-actions { border-color: #e3d7ff30; }
 @media (max-width: 480px) { .editor { inset: 8px; width: calc(100% - 16px); height: calc(100dvh - 16px); max-height: calc(100% - 16px); border-radius: 30px; } }
+.publish-action { padding: 0 23px 10px; }
+.publish-action button { width: 100%; }
+#publish-status:empty { display: none; }
+#publish-dialog button:disabled { opacity: .6; cursor: wait; }

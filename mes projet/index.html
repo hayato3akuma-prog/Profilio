@@ -10,6 +10,7 @@
   <script src="assets.js" defer></script>
   <script src="app.js" defer></script>
   <script src="share-fix.js" defer></script>
+  <script src="publish-ui.js" defer></script>
 </head>
 <body>
   <div class="scene" id="scene" aria-hidden="true"></div>
@@ -70,6 +71,7 @@
       </section>
     </div>
     <div class="editor-actions"><button class="secondary-button" id="export-button" type="button"><span data-icon="download"></span>Exporter</button><button class="save-button" id="save-button" type="button"><span data-icon="check"></span>Enregistrer</button></div>
+    <div class="publish-action"><button class="secondary-button" id="publish-button" type="button">Mettre à jour mon lien</button></div>
     <div class="editor-footnote"><span>Sauvegarde locale dans ce navigateur.</span><button id="reset-button" type="button">Réinitialiser</button></div>
   </dialog>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -81,6 +83,12 @@
     <label class="field">Lien à partager<textarea id="share-url" rows="3" readonly></textarea></label>
     <p id="share-note" class="share-note"></p>
     <button class="save-button" id="copy-link" type="button"><span data-icon="copy"></span>Copier le lien</button>
+  </dialog>
+  <dialog id="publish-dialog" class="reset-dialog" aria-labelledby="publish-title">
+    <h2 id="publish-title">Mettre à jour mon lien</h2>
+    <p id="publish-description"></p>
+    <p id="publish-status" role="status" aria-live="polite"></p>
+    <div><button class="secondary-button" id="close-publish" type="button">Fermer</button><button class="save-button" id="confirm-publish" type="button">Publier</button></div>
   </dialog>
 </body>
 </html>

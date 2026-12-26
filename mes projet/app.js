@@ -201,10 +201,13 @@ function profileDatabase(mode, value) {
     };
   });
 }
+async function saveLocalProfile() {
+  try { localStorage.setItem(storageKey, JSON.stringify(profile)); }
+  catch (_) { await profileDatabase('put', profile); localStorage.setItem(storageKey, JSON.stringify({ inIndexedDB: true })); }
+}
 $('save-button').addEventListener('click', async () => {
   try {
-    try { localStorage.setItem(storageKey, JSON.stringify(profile)); }
-    catch (_) { await profileDatabase('put', profile); localStorage.setItem(storageKey, JSON.stringify({ inIndexedDB: true })); }
+    await saveLocalProfile();
     closeEditor(); toast('Profil enregistré dans ce navigateur.');
   } catch (_) { toast('Stockage local plein ou indisponible.'); }
 });
@@ -212,11 +215,14 @@ $('reset-button').addEventListener('click', () => $('reset-dialog').showModal())
 $('cancel-reset').addEventListener('click', () => $('reset-dialog').close());
 $('confirm-reset').addEventListener('click', () => { profile = defaults(); fillControls(); render(); $('reset-dialog').close(); toast('Profil d’exemple restauré.'); });
 function escapeHtml(value) { return value.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]); }
-$('export-button').addEventListener('click', () => {
+function buildProfilePage() {
   const card = $('profile-card').cloneNode(true);
   if (profile.avatar === 'avatar.svg') card.querySelector('img').src = PROFILE_ASSETS.avatar;
   const hue = profile.theme === 'custom' ? 0 : themeInfo().hue;
-  const html = `<!doctype html><html lang="fr" style="--accent:${profile.accent};--glass-opacity:${profile.glass / 100}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${escapeHtml(profile.name)} · Profilio</title><style>${PROFILE_ASSETS.css}</style></head><body class="${profile.effects ? '' : 'effects-off'}"><div class="scene" style="background-image:url('${sceneSource()}');--hue:${hue}deg"></div><div class="scene-shade"></div><div class="stars"></div><main class="stage">${card.outerHTML}</main></body></html>`;
+  return `<!doctype html><html lang="fr" style="--accent:${profile.accent};--glass-opacity:${profile.glass / 100}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${escapeHtml(profile.name)} · Profilio</title><style>${PROFILE_ASSETS.css}</style></head><body class="${profile.effects ? '' : 'effects-off'}"><div class="scene" style="background-image:url('${sceneSource()}');--hue:${hue}deg"></div><div class="scene-shade"></div><div class="stars"></div><main class="stage">${card.outerHTML}</main></body></html>`;
+}
+$('export-button').addEventListener('click', () => {
+  const html = buildProfilePage();
   const url = URL.createObjectURL(new Blob([html], { type: 'text/html' }));
   const a = document.createElement('a'); a.href = url; a.download = 'mon-profil.html'; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
   toast('Page HTML exportée.');
