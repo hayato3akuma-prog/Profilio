@@ -95,3 +95,15 @@ input[type=color] { width: 39px; height: 32px; border: 1px solid #bca7ed35; bord
 .publish-action button { width: 100%; }
 #publish-status:empty { display: none; }
 #publish-dialog button:disabled { opacity: .6; cursor: wait; }
+.create-profile { display: none; }
+.shared-view .create-profile { display: inline-flex; }
+@media (max-width: 600px) {
+  .topbar { flex-wrap: wrap; gap: 10px; padding: 14px 16px; }
+  .top-actions { flex-wrap: wrap; max-width: 100%; gap: 6px; }
+  .topbar .customize-button { padding: 8px 11px; min-height: 38px; font-size: 12px; }
+  .topbar .ui-icon { width: 16px; height: 16px; }
+  .stage { padding-top: 125px; padding-bottom: 75px; }
+  .editor-scroll { min-height: 0; overflow-x: hidden; }
+  .field input:not([type=color]), .field textarea { font-size: 16px; }
+  .editor .secondary-button, .editor .save-button { min-height: 44px; }
+}
